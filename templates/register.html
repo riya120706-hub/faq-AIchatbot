@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Register | FAQ AI Assistant{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-dark-gradient text-white p-4 text-center border-0">
+                    <div class="brand-icon bg-primary text-white rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="fa-solid fa-user-plus fs-4"></i>
+                    </div>
+                    <h4 class="fw-bold mb-1">Create an Account</h4>
+                    <p class="text-muted small mb-0">Join the Student FAQ Portal</p>
+                </div>
+                <div class="card-body p-4">
+                    <form action="{{ url_for('register') }}" method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-medium text-secondary">Full Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-user"></i></span>
+                                <input type="text" class="form-control bg-light border-start-0 ps-0" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-medium text-secondary">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-envelope"></i></span>
+                                <input type="email" class="form-control bg-light border-start-0 ps-0" id="email" name="email" placeholder="john@university.edu" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-medium text-secondary">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" class="form-control bg-light border-start-0 ps-0" id="password" name="password" placeholder="At least 6 characters" minlength="6" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="confirm_password" class="form-label fw-medium text-secondary">Confirm Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-shield"></i></span>
+                                <input type="password" class="form-control bg-light border-start-0 ps-0" id="confirm_password" name="confirm_password" placeholder="Repeat password" minlength="6" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm mb-3">
+                            Register Account <i class="fa-solid fa-user-check ms-2"></i>
+                        </button>
+                    </form>
+                </div>
+                <div class="card-footer bg-light p-3 text-center border-top border-light">
+                    <span class="text-muted small">Already have an account?</span>
+                    <a href="{{ url_for('login') }}" class="fw-bold text-primary text-decoration-none ms-1">Log in here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

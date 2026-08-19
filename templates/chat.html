@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Chat Dashboard | FAQ AI Assistant{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+            
+            <!-- Chat Box Card -->
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden chat-card">
+                
+                <!-- Chat Header -->
+                <div class="card-header bg-dark-gradient text-white p-3 px-4 d-flex align-items-center justify-content-between border-0">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="position-relative">
+                            <div class="bg-primary text-white rounded-circle p-2 px-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-robot fs-5"></i>
+                            </div>
+                            <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-dark rounded-circle"></span>
+                        </div>
+                        <div>
+                            <h5 class="mb-0 fw-bold">FAQ AI Assistant</h5>
+                            <small class="text-light-opacity">College Student Support NLP Bot</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-secondary border border-light border-opacity-25 rounded-pill px-3 py-2 d-none d-sm-inline-block">
+                            <i class="fa-solid fa-microchip me-1 text-info"></i> TF-IDF Engine Active
+                        </span>
+                        <a href="{{ url_for('history') }}" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                            <i class="fa-solid fa-clock-rotate-left me-1"></i> History
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Chat Body / Messages Area -->
+                <div class="card-body p-4 chat-body bg-chat-pattern" id="chat-messages">
+                    
+                    <!-- Bot Welcome Message -->
+                    <div class="chat-message-row bot-row mb-4">
+                        <div class="d-flex gap-3 max-w-85">
+                            <div class="avatar bg-primary text-white rounded-circle flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="chat-bubble bot-bubble bg-white shadow-sm p-3 rounded-4 border">
+                                    <p class="mb-2">Hello, <strong>{{ session.get('user_name') }}</strong>! 👋 I am your academic AI assistant.</p>
+                                    <p class="mb-2 text-secondary small">You can ask me anything about admissions, library timings, fee payment, attendance policies, placement cell contacts, or campus Wi-Fi.</p>
+                                    <hr class="my-2 border-light">
+                                    <p class="mb-1 text-muted fs-xs fw-semibold">Try asking one of these sample questions:</p>
+                                    <div class="sample-chips d-flex flex-wrap gap-2 mt-2">
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill sample-chip" data-question="What are the library timings?">📚 Library Timings</button>
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill sample-chip" data-question="How can I pay my college fees?">💳 Pay Fees</button>
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill sample-chip" data-question="What is the attendance requirement?">📊 Attendance Policy</button>
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill sample-chip" data-question="How do I register for placements?">💼 Placement Registration</button>
+                                    </div>
+                                </div>
+                                <span class="message-time text-muted fs-xs ms-2 mt-1 d-block">Just now</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div class="chat-message-row bot-row mb-3 d-none" id="typing-indicator">
+                        <div class="d-flex gap-3 max-w-85">
+                            <div class="avatar bg-primary text-white rounded-circle flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="chat-bubble bot-bubble bg-white shadow-sm p-3 rounded-4 border d-flex align-items-center gap-2">
+                                <span class="spinner-grow spinner-grow-sm text-primary" role="status"></span>
+                                <span class="text-muted small">Bot is typing...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Chat Footer / Input Area -->
+                <div class="card-footer bg-white p-3 border-top">
+                    <form id="chat-form" class="d-flex gap-2 align-items-center">
+                        <div class="input-group flex-grow-1">
+                            <input type="text" id="chat-input" class="form-control form-control-lg rounded-start-pill border-end-0 ps-4 fs-6" placeholder="Ask a question in natural language (e.g. When can I visit the library?)..." autocomplete="off" required>
+                            <button type="button" class="btn btn-light border border-start-0 text-muted" id="clear-input-btn">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <button type="submit" id="send-btn" class="btn btn-primary btn-lg rounded-circle p-3 d-flex align-items-center justify-content-center flex-shrink-0 shadow-sm" style="width: 52px; height: 52px;">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <div class="d-flex justify-content-between align-items-center mt-2 px-2">
+                        <small class="text-muted fs-xs"><i class="fa-solid fa-keyboard me-1"></i> Press <strong>Enter</strong> to send</small>
+                        <small class="text-muted fs-xs">Similarity Threshold: <strong>35%</strong></small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

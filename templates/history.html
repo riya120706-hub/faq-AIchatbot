@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Chat History | FAQ AI Assistant{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <h3 class="fw-bold mb-1"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i> Chat History</h3>
+            <p class="text-muted small mb-0">Review past natural language questions and bot matches</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            {% if history %}
+                <button type="button" class="btn btn-outline-danger rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#clearHistoryModal">
+                    <i class="fa-solid fa-trash-can me-1"></i> Clear History
+                </button>
+            {% endif %}
+            <a href="{{ url_for('chat') }}" class="btn btn-primary rounded-pill px-4">
+                <i class="fa-solid fa-plus me-1"></i> New Chat
+            </a>
+        </div>
+    </div>
+
+    {% if history %}
+        <!-- Search Filter -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-3">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" id="history-search" class="form-control bg-light border-start-0 ps-0" placeholder="Search questions or responses in history...">
+                </div>
+            </div>
+        </div>
+
+        <!-- History Cards List -->
+        <div class="row g-3" id="history-list">
+            {% for item in history %}
+                <div class="col-12 history-item" data-search="{{ item.user_question.lower() }} {{ item.bot_response.lower() }}">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="card-body p-4">
+                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="badge bg-primary-soft text-primary rounded-pill px-3 py-2 fw-semibold">
+                                        <i class="fa-solid fa-user me-1"></i> Question
+                                    </span>
+                                    <span class="text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i> {{ item.timestamp }}</span>
+                                </div>
+                                <div>
+                                    {% set score_pct = (item.similarity_score * 100)|round(1) %}
+                                    {% if item.similarity_score >= 0.35 %}
+                                        <span class="badge bg-success-soft text-success rounded-pill px-3 py-1">
+                                            <i class="fa-solid fa-check me-1"></i> Match: {{ score_pct }}%
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-warning-soft text-warning rounded-pill px-3 py-1">
+                                            <i class="fa-solid fa-triangle-exclamation me-1"></i> Low Match: {{ score_pct }}%
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <h6 class="fw-bold text-dark mb-3 ps-2 border-start border-primary border-4">{{ item.user_question }}</h6>
+                            
+                            <div class="bg-light p-3 rounded-3 text-secondary border">
+                                <small class="fw-bold d-block text-primary mb-1"><i class="fa-solid fa-robot me-1"></i> Bot Response:</small>
+                                <p class="mb-0 small fs-6">{{ item.bot_response }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div id="no-results" class="text-center py-5 d-none">
+            <i class="fa-solid fa-magnifying-glass fs-1 text-muted mb-3 d-block"></i>
+            <h5 class="fw-bold text-muted">No matching questions found</h5>
+            <p class="text-muted small">Try typing a different keyword in the search bar.</p>
+        </div>
+
+        <!-- Clear History Modal -->
+        <div class="modal fade" id="clearHistoryModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 rounded-4 shadow">
+                    <div class="modal-header border-0 bg-danger text-white">
+                        <h5 class="modal-title fw-bold"><i class="fa-solid fa-triangle-exclamation me-2"></i> Clear Chat History</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body p-4 text-center">
+                        <p class="mb-0 fs-6">Are you sure you want to permanently delete all your conversation history? This action cannot be undone.</p>
+                    </div>
+                    <div class="modal-footer border-0 p-3 bg-light justify-content-center">
+                        <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                        <form action="{{ url_for('clear_history') }}" method="POST">
+                            <button type="submit" class="btn btn-danger rounded-pill px-4 fw-bold">Yes, Clear All</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="card border-0 shadow-sm rounded-4 text-center py-5 px-4">
+            <div class="avatar bg-primary-soft text-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                <i class="fa-solid fa-comments fs-2"></i>
+            </div>
+            <h4 class="fw-bold">No Chat History Yet</h4>
+            <p class="text-muted max-w-500 mx-auto mb-4">You haven't asked any questions yet. Start a conversation with our FAQ AI Assistant to see your history logged here.</p>
+            <div>
+                <a href="{{ url_for('chat') }}" class="btn btn-primary rounded-pill px-4 shadow-sm fw-semibold">
+                    <i class="fa-solid fa-comments me-2"></i> Start Chatting Now
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('history-search');
+    const items = document.querySelectorAll('.history-item');
+    const noResults = document.getElementById('no-results');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            items.forEach(item => {
+                const searchText = item.getAttribute('data-search');
+                if (searchText.includes(query)) {
+                    item.classList.remove('d-none');
+                    visibleCount++;
+                } else {
+                    item.classList.add('d-none');
+                }
+            });
+
+            if (visibleCount === 0) {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

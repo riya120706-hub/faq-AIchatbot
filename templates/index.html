@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Home | FAQ AI Assistant{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-white py-5 position-relative overflow-hidden">
+    <div class="container py-lg-5">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-7">
+                <span class="badge bg-primary-soft text-primary-light rounded-pill px-3 py-2 mb-3 fw-semibold border border-primary border-opacity-25">
+                    <i class="fa-solid fa-sparkles me-1"></i> AI Powered Natural Language FAQ Assistant
+                </span>
+                <h1 class="display-4 fw-bold mb-3 lh-sm">
+                    Instant Student Support with <span class="text-gradient-primary">Smart NLP Matching</span>
+                </h1>
+                <p class="lead text-light-opacity mb-4">
+                    Ask questions in natural everyday language and receive immediate, accurate responses powered by 
+                    <strong>TF-IDF Vectorization</strong> and <strong>Cosine Similarity</strong>.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    {% if session.get('user_id') %}
+                        <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg rounded-pill px-4 shadow-lg fw-semibold">
+                            <i class="fa-solid fa-comments me-2"></i> Launch Chatbot
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg rounded-pill px-4 shadow-lg fw-semibold">
+                            <i class="fa-solid fa-user-plus me-2"></i> Get Started Free
+                        </a>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
+                            <i class="fa-solid fa-right-to-bracket me-2"></i> Log In
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div class="hero-card shadow-lg rounded-4 p-4 text-start border border-secondary border-opacity-25 bg-glass">
+                    <div class="d-flex align-items-center gap-3 mb-3 border-bottom border-secondary border-opacity-25 pb-3">
+                        <div class="bg-primary text-white rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                            <i class="fa-solid fa-robot fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0 text-white fw-semibold">FAQ AI Assistant</h5>
+                            <span class="text-success small"><i class="fa-solid fa-circle me-1 fs-xs"></i> Online & Ready</span>
+                        </div>
+                    </div>
+                    <div class="chat-demo-bubbles d-flex flex-column gap-3">
+                        <div class="chat-bubble demo-user bg-dark-pill text-white p-3 rounded-3 ms-auto max-w-85 border border-secondary border-opacity-25">
+                            <small class="text-muted d-block mb-1">Student</small>
+                            When is the library open?
+                        </div>
+                        <div class="chat-bubble demo-bot bg-primary text-white p-3 rounded-3 me-auto max-w-85 shadow-sm">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <small class="fw-bold">AI Assistant</small>
+                                <span class="badge bg-light text-primary fs-xs">Score: 94%</span>
+                            </div>
+                            The central library is open Monday through Saturday from 8:00 AM to 8:00 PM. Extended hours apply during exams.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-white">
+    <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <h2 class="fw-bold">Designed for Seamless Academic Support</h2>
+            <p class="text-muted lead fs-6">Experience intelligent FAQ search without strict keyword matching or rigid menu trees.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center hover-lift">
+                    <div class="feature-icon bg-primary-soft text-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-brain fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold">NLTK Preprocessing</h5>
+                    <p class="text-muted small">Cleans, tokenizes, removes stop-words, and lemmatizes user input into core semantic tokens for accurate understanding.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center hover-lift">
+                    <div class="feature-icon bg-primary-soft text-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-chart-line fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold">TF-IDF + Cosine Similarity</h5>
+                    <p class="text-muted small">Converts questions to numerical TF-IDF feature vectors and computes exact vector cosine distance for optimal answers.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center hover-lift">
+                    <div class="feature-icon bg-primary-soft text-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-shield-halved fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold">Confidence Threshold</h5>
+                    <p class="text-muted small">Filters low-confidence queries (< 35% similarity) with polite fallbacks to prevent hallucinated or incorrect answers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5 bg-light border-top border-bottom">
+    <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <h2 class="fw-bold">How the NLP Engine Operates</h2>
+            <p class="text-muted">From raw natural text input to exact knowledge retrieval</p>
+        </div>
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <div class="list-group list-group-flush gap-3 bg-transparent">
+                    <div class="list-group-item border-0 bg-white rounded-3 p-3 shadow-sm d-flex gap-3 align-items-start">
+                        <span class="badge bg-primary rounded-circle p-2 px-3 fw-bold">1</span>
+                        <div>
+                            <h6 class="fw-bold mb-1">Database Knowledge Base</h6>
+                            <p class="text-muted small mb-0">30+ university FAQs are stored in SQLite and indexed by category.</p>
+                        </div>
+                    </div>
+                    <div class="list-group-item border-0 bg-white rounded-3 p-3 shadow-sm d-flex gap-3 align-items-start">
+                        <span class="badge bg-primary rounded-circle p-2 px-3 fw-bold">2</span>
+                        <div>
+                            <h6 class="fw-bold mb-1">Text Standardization</h6>
+                            <p class="text-muted small mb-0">Questions are lowercased, punctuation stripped, stop-words removed, and words lemmatized (e.g. "timings" &rarr; "time").</p>
+                        </div>
+                    </div>
+                    <div class="list-group-item border-0 bg-white rounded-3 p-3 shadow-sm d-flex gap-3 align-items-start">
+                        <span class="badge bg-primary rounded-circle p-2 px-3 fw-bold">3</span>
+                        <div>
+                            <h6 class="fw-bold mb-1">TF-IDF Vectorization</h6>
+                            <p class="text-muted small mb-0">Term Frequency-Inverse Document Frequency calculates token weights across the FAQ corpus.</p>
+                        </div>
+                    </div>
+                    <div class="list-group-item border-0 bg-white rounded-3 p-3 shadow-sm d-flex gap-3 align-items-start">
+                        <span class="badge bg-primary rounded-circle p-2 px-3 fw-bold">4</span>
+                        <div>
+                            <h6 class="fw-bold mb-1">Cosine Similarity & Threshold Match</h6>
+                            <p class="text-muted small mb-0">The mathematical angle between the user vector and FAQ vectors determines the best matching answer.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-dark text-white p-4">
+                    <div class="d-flex align-items-center justify-content-between border-bottom border-secondary border-opacity-50 pb-3 mb-3">
+                        <span class="fw-bold text-gradient-primary"><i class="fa-solid fa-code me-2"></i> NLP Execution Flow</span>
+                        <span class="badge bg-secondary fs-xs">Python 3.10+</span>
+                    </div>
+                    <pre class="bg-darker p-3 rounded-3 text-light font-monospace small mb-0"><code># Preprocess query
+clean_q = preprocess_text("When can I visit library?")
+
+# Vectorize with scikit-learn
+vector = vectorizer.transform([clean_q])
+
+# Compute Cosine Similarity
+similarity = cosine_similarity(vector, faq_matrix)
+
+# Return best match if score >= 0.35
+best_idx = np.argmax(similarity)
+if similarity[best_idx] >= 0.35:
+    return faqs[best_idx].answer</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white text-center">
+    <div class="container py-4">
+        <h2 class="fw-bold mb-3">Ready to ask a question?</h2>
+        <p class="lead text-white-50 mb-4 max-w-600 mx-auto">Log in to test natural language queries, inspect chat history, or manage FAQ knowledge records as an admin.</p>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('chat') }}" class="btn btn-light btn-lg rounded-pill px-5 fw-bold text-primary shadow">
+                Open Chatbot Dashboard <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg rounded-pill px-5 fw-bold text-primary shadow">
+                Create Free Account <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,162 @@
+[
+  {
+    "category": "Admissions & Hours",
+    "question": "What are the college working hours?",
+    "answer": "The administrative office is open Monday through Friday from 9:00 AM to 5:00 PM, and Saturdays from 9:00 AM to 1:00 PM. Academic classes run from 8:30 AM to 4:30 PM."
+  },
+  {
+    "category": "Admissions & Hours",
+    "question": "How can I apply for admission?",
+    "answer": "You can apply for admission online through the college portal under the Admissions section or visit the campus Admissions Help Desk."
+  },
+  {
+    "category": "Admissions & Hours",
+    "question": "What documents are required for admission?",
+    "answer": "Required documents include 10th and 12th mark sheets, transfer certificate, migration certificate, conduct certificate, passport-size photographs, and government ID proof."
+  },
+  {
+    "category": "Fees & Payments",
+    "question": "How can I pay my college fees?",
+    "answer": "Fees can be paid online via the student portal using UPI, debit/credit cards, or net banking. You can also pay offline via demand draft at the accounts counter."
+  },
+  {
+    "category": "Academics",
+    "question": "What is the attendance requirement?",
+    "answer": "Students must maintain a minimum of 75% attendance in each subject to be eligible to appear for end-semester examinations."
+  },
+  {
+    "category": "Academics",
+    "question": "How can I apply for leave?",
+    "answer": "You can submit a leave application through the student portal under Academic Requests or submit a signed physical form to your Department HOD."
+  },
+  {
+    "category": "Administration",
+    "question": "How can I contact the administration?",
+    "answer": "You can contact the administration office by emailing admin@university.edu or calling our student support helpline at +1-800-555-0199."
+  },
+  {
+    "category": "Academics",
+    "question": "Where can I find my timetable?",
+    "answer": "Class timetables are available on the student portal under the Academics tab and are also posted on respective department notice boards."
+  },
+  {
+    "category": "Examinations",
+    "question": "How do I register for examinations?",
+    "answer": "Exam registration must be completed online via the student portal under the Examination tab before the announced deadline."
+  },
+  {
+    "category": "Examinations",
+    "question": "When are examination results released?",
+    "answer": "Semester examination results are typically published within 4 to 6 weeks following the conclusion of exams on the official student portal."
+  },
+  {
+    "category": "Student Support",
+    "question": "How can I get my ID card?",
+    "answer": "New ID cards are issued by the Security & Student Affairs desk in the Admin Block after verifying fee submission."
+  },
+  {
+    "category": "Student Support",
+    "question": "What should I do if I lose my ID card?",
+    "answer": "Report the lost ID card to Student Support, pay a nominal duplicate card fee at the accounts office, and submit a re-issuance request form."
+  },
+  {
+    "category": "Library",
+    "question": "How can I access the library?",
+    "answer": "Access to the central library is granted to all registered students upon presenting a valid university physical or digital ID card."
+  },
+  {
+    "category": "Library",
+    "question": "What are the library timings?",
+    "answer": "The central library is open Monday through Saturday from 8:00 AM to 8:00 PM. Extended hours (until 10:00 PM) apply during examination periods."
+  },
+  {
+    "category": "Library",
+    "question": "How can I borrow a book?",
+    "answer": "You can borrow up to 3 books for 14 days by presenting your student ID card at the library circulation desk or self-checkout kiosk."
+  },
+  {
+    "category": "Placements",
+    "question": "How can I contact the placement cell?",
+    "answer": "The Training & Placement Cell can be contacted at placement@university.edu or visited directly in Room 204 of the Main Admin Building."
+  },
+  {
+    "category": "Placements",
+    "question": "How do I register for placements?",
+    "answer": "Final-year students can register on the Training and Placement Portal by building their profile and uploading an updated resume."
+  },
+  {
+    "category": "Placements",
+    "question": "What are the eligibility requirements for placements?",
+    "answer": "Eligibility depends on company criteria, but generally requires a minimum CGPA of 6.0 with no active backlogs."
+  },
+  {
+    "category": "Campus Life",
+    "question": "How can I join a college club?",
+    "answer": "Students can register for technical, cultural, or sports clubs during Club Orientation Week or through the Student Life section on the portal."
+  },
+  {
+    "category": "Campus Life",
+    "question": "How can I participate in hackathons?",
+    "answer": "Hackathons and coding contests are announced under the Events tab on the portal and on campus bulletin boards. Registrations are usually online."
+  },
+  {
+    "category": "IT & Wi-Fi",
+    "question": "Is Wi-Fi available on campus?",
+    "answer": "Yes, high-speed Wi-Fi coverage is available across all academic buildings, central library, cafeterias, and hostels."
+  },
+  {
+    "category": "IT & Wi-Fi",
+    "question": "How can I connect to campus Wi-Fi?",
+    "answer": "Select the 'University-WiFi' SSID and authenticate using your student portal login credentials."
+  },
+  {
+    "category": "Academics",
+    "question": "Where can I find the academic calendar?",
+    "answer": "The academic calendar detailing semester start dates, holidays, and exam schedules is downloadable from the university website under Academics."
+  },
+  {
+    "category": "Academics",
+    "question": "How can I contact my faculty?",
+    "answer": "Faculty office hours and official email addresses are published in your course syllabus and on the departmental staff directory page."
+  },
+  {
+    "category": "Academics",
+    "question": "How do I submit an assignment?",
+    "answer": "Assignments must be submitted through the Learning Management System (LMS) portal under your specific course section before the deadline."
+  },
+  {
+    "category": "Examinations",
+    "question": "What happens if I miss an examination?",
+    "answer": "If an exam is missed due to certified medical reasons or emergencies, submit an application with medical certificates to the Controller of Exams within 3 days."
+  },
+  {
+    "category": "Student Support",
+    "question": "How can I request a bonafide certificate?",
+    "answer": "Apply online via the Student Portal under Certificate Requests, or submit a written request form at the Student Support Help Desk."
+  },
+  {
+    "category": "Student Support",
+    "question": "How can I obtain my course completion certificate?",
+    "answer": "Course completion certificates are issued after passing all subjects and obtaining no-dues clearance during convocation or from the Registrar's Office."
+  },
+  {
+    "category": "Student Support",
+    "question": "How can I update my student information?",
+    "answer": "To update contact info or address, submit a Change of Records request on the portal with valid supporting identity documents."
+  },
+  {
+    "category": "IT & Wi-Fi",
+    "question": "Where can I report a technical issue?",
+    "answer": "Report technical issues regarding Wi-Fi, email, or LMS access to IT Helpdesk via email at ithelpdesk@university.edu or submit a ticket on the portal."
+  },
+  {
+    "category": "Campus Life",
+    "question": "Is hostel accommodation available?",
+    "answer": "Yes, separate hostels for male and female students are available with Wi-Fi, dining, and security. Applications can be submitted via the Hostel Portal."
+  },
+  {
+    "category": "Campus Life",
+    "question": "What is the policy on anti-ragging?",
+    "answer": "The university strictly enforces zero tolerance for ragging. Anti-ragging committee contacts and emergency helpline numbers are posted across campus."
+  }
+]

@@ -1,0 +1,188 @@
+/* Custom Stylesheet for FAQ AI Assistant */
+
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
+    --dark-bg: #0f172a;
+    --dark-card: #1e293b;
+    --light-bg: #f8fafc;
+    --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    color: #1e293b;
+    background-color: var(--light-bg);
+}
+
+/* Gradients & Colors */
+.bg-dark-gradient {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.text-gradient-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-primary-soft {
+    background-color: var(--primary-soft);
+}
+
+.text-primary-light {
+    color: #4f46e5;
+}
+
+.bg-secondary-soft {
+    background-color: #f1f5f9;
+}
+
+.bg-success-soft {
+    background-color: #dcfce7;
+}
+
+.bg-warning-soft {
+    background-color: #fef9c3;
+}
+
+.bg-dark-pill {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+}
+
+.text-light-opacity {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.bg-glass {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+}
+
+/* Chat Card & Messages */
+.chat-card {
+    height: calc(100vh - 160px);
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-body {
+    flex-grow: 1;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    background-color: #f8fafc;
+}
+
+.bg-chat-pattern {
+    background-color: #f8fafc;
+    background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+    background-size: 16px 16px;
+}
+
+.max-w-85 {
+    max-width: 85%;
+}
+
+.max-w-700 {
+    max-width: 700px;
+}
+
+.max-w-600 {
+    max-width: 600px;
+}
+
+.max-w-500 {
+    max-width: 500px;
+}
+
+/* Chat Bubbles */
+.chat-bubble {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    word-break: break-word;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.user-bubble {
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+    color: #ffffff !important;
+    border-bottom-right-radius: 4px !important;
+}
+
+.bot-bubble {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border-bottom-left-radius: 4px !important;
+}
+
+.sample-chip {
+    font-size: 0.78rem;
+    padding: 0.25rem 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.sample-chip:hover {
+    transform: translateY(-1px);
+}
+
+.fs-xs {
+    font-size: 0.75rem !important;
+}
+
+/* Custom Scrollbar for Chat Body */
+.chat-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.chat-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.chat-body::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Hover Lift Effect */
+.hover-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Code Blocks */
+.bg-darker {
+    background-color: #0b0f19;
+}
+
+/* Form Controls */
+.form-control:focus {
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+    border-color: var(--primary-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .max-w-85 {
+        max-width: 95%;
+    }
+    .chat-card {
+        height: calc(100vh - 120px);
+        min-height: 480px;
+    }
+}
